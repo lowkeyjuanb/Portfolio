@@ -1,1 +1,17 @@
 node_modules/
+dist/
+.wrangler/
+
+# Keep unpublished case studies local.
+/drafts/espacio-gaia/
+
+# Local Cloudflare credentials
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+
+# Internal release notes
+/CONTACT_FORM_PLAN.md
+/PREDEPLOY_QA.md

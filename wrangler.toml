@@ -1,5 +1,37 @@
 name = "jbarrera"
 compatibility_date = "2025-01-01"
+main = "worker.mjs"
+
+[build]
+command = "npm test"
 
 [assets]
-directory = "."
+directory = "./dist"
+html_handling = "drop-trailing-slash"
+run_worker_first = ["/api/quote"]
+
+# The form needs the verified inbox, rate limiter and secret binding. Set false for email links only.
+[vars]
+QUOTE_ENABLED = "true"
+QUOTE_FROM = "contact@forms.jbarrera.dev"
+QUOTE_TO = "jbarrera.codes@gmail.com"
+# Only the public widget key is returned to the browser.
+TURNSTILE_SITE_KEY = "0x4AAAAAAG9WSscFLCoagfeD"
+
+[[send_email]]
+name = "EMAIL"
+destination_address = "jbarrera.codes@gmail.com"
+
+[[ratelimits]]
+name = "QUOTE_LIMIT"
+namespace_id = "417401"
+
+[ratelimits.simple]
+limit = 5
+period = 60
+
+# Reference only. The encrypted value stays in Cloudflare Secrets Store.
+[[secrets_store_secrets]]
+binding = "TURNSTILE_SECRET"
+store_id = "8dfb93f95db64e56a5baa4f7cd2fe9c8"
+secret_name = "JBARRERA_CONTACT_TURNSTILE"

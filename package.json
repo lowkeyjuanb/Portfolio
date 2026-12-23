@@ -1,10 +1,19 @@
 {
-  "name": "portfolio-v2-template",
+  "name": "juan-barrera-portfolio",
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev": "node server.js",
-    "build": "babel portfolio.jsx --presets @babel/preset-react -o portfolio.compiled.js && babel tweaks-panel.jsx --presets @babel/preset-react -o tweaks-panel.compiled.js"
+    "test": "npm run build && node --test site.test.js quote.test.mjs",
+    "preview": "npm run build && node server.js --preview",
+    "preview:turnstile": "npm run build && node server.js --turnstile",
+    "dev": "npm run build && node server.js",
+    "build": "babel portfolio.jsx --presets @babel/preset-react -o portfolio.compiled.js && node build.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.2.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "^0.180.0"
   },
   "devDependencies": {
     "@babel/cli": "^7.29.7",
